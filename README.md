@@ -2,7 +2,7 @@
 
 Guías de diseño y componentes de React y TypeScript para crear mejores sistemas comerciales. Forma reúne patrones para tareas cotidianas como revisar ventas, cobrar facturas y actualizar los datos de un cliente.
 
-[VeloxDev](https://veloxdev.com) · [Referencia técnica en inglés](REFERENCE.md) · [Licencia MIT](LICENSE)
+[**Demo en vivo**](https://mariopleitez.github.io/forma-ds/) · [VeloxDev](https://veloxdev.com) · [Referencia técnica en inglés](REFERENCE.md) · [Licencia MIT](LICENSE)
 
 ## Pautas de diseño
 
