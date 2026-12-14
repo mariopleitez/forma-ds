@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/forma.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forma Design System</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('forma-theme') || 'light'
+        if (localStorage.getItem('forma-motion') === 'reduce')
+          document.documentElement.dataset.motion = 'reduce'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,543 @@
+.data-table {
+  padding: 0;
+  container-type: inline-size;
+  min-width: 0;
+  width: 100%;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  --control-height: 36px;
+}
+.dt-top {
+  padding: 20px 22px 16px;
+}
+.dt-top h2 {
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.dt-top h2 span {
+  background: var(--canvas);
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 550;
+  letter-spacing: 0;
+  border-radius: 6px;
+}
+.dt-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--canvas);
+  border-radius: 9px;
+}
+.dt-switch button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 530;
+  padding: 6px 11px;
+  line-height: 18px;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.dt-switch button[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+}
+.dt-switch button:focus-visible {
+  outline-offset: -2px;
+}
+.dt-switch button:hover {
+  color: var(--ink);
+}
+.dt-tools {
+  gap: 10px;
+  padding: 0 22px 18px;
+}
+.dt-tools select,
+.dt-footer select {
+  width: auto;
+  cursor: pointer;
+  font-size: 13px;
+}
+.dt-tools .btn {
+  font-size: 13px;
+  padding-inline: 12px;
+}
+.dt-tools .btn svg {
+  width: 16px;
+}
+.dt-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1 1 190px;
+  min-width: 0;
+  max-width: 330px;
+  margin-right: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  height: var(--control-height);
+  padding: 0 11px;
+  color: var(--muted);
+  box-shadow: var(--shadow-sm);
+}
+.dt-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #fa4b2826;
+}
+.dt-search input {
+  color: var(--ink);
+  border: 0;
+  outline: none;
+  width: 100%;
+  background: none;
+  min-width: 0;
+  padding: 0;
+}
+.dt-bulk {
+  padding: 10px 22px;
+  background: var(--selected);
+  font-weight: 540;
+}
+.dt-bulk button:not(.btn) {
+  color: var(--accent-ink);
+  min-height: 32px;
+  padding: 4px;
+}
+.dt-bulk button:not(.btn):hover {
+  text-decoration: underline;
+}
+.dt-check {
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--button-bg);
+  cursor: pointer;
+  margin: 0;
+  vertical-align: middle;
+}
+.dt-scroll {
+  overflow: auto;
+  max-height: 540px;
+  scroll-padding-top: 48px;
+}
+.dt-scroll table {
+  width: 100%;
+  border-spacing: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+.dt-scroll th,
+.dt-scroll td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.dt-scroll th {
+  padding-block: 0;
+  background: var(--subtle);
+  border-top: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: var(--muted);
+  font-weight: 540;
+}
+.dt-scroll th:has(input),
+.dt-scroll td:has(> .dt-check) {
+  width: 44px;
+  padding-left: 22px;
+  padding-right: 4px;
+}
+.dt-scroll th:first-child,
+.dt-scroll td:first-child {
+  padding-left: 22px;
+}
+.dt-scroll td:last-child,
+.dt-scroll th:last-child {
+  padding-right: 22px;
+}
+.dt-scroll th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+}
+.dt-scroll th[aria-sort] button,
+.dt-scroll th button:hover {
+  color: var(--ink);
+}
+.dt-scroll th[aria-sort] svg {
+  color: var(--accent-ink);
+}
+.dt-scroll th button:focus-visible {
+  outline-offset: -1px;
+}
+.dt-scroll [data-align='end'] {
+  text-align: right;
+}
+.dt-scroll tbody tr:hover {
+  background: var(--subtle);
+}
+.dt-scroll tr[data-selected='true'] {
+  background: var(--selected);
+}
+.dt-scroll td strong {
+  font-weight: 600;
+}
+.data-table[data-density='Compact'] .dt-scroll td {
+  padding-block: 5px;
+}
+.dt-reveal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  border-radius: 6px;
+  min-width: 32px;
+  min-height: 32px;
+}
+.dt-cards .dt-reveal {
+  padding-inline: 10px 8px;
+  white-space: nowrap;
+}
+.dt-reveal:hover,
+.dt-reveal:focus-visible {
+  color: var(--ink);
+  background: var(--hover);
+}
+.dt-reveal svg {
+  transition: transform var(--motion-disclosure) var(--ease-standard);
+}
+.dt-reveal[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.dt-scroll td.dt-extra,
+.data-table[data-density='Compact'] td.dt-extra {
+  padding: 0;
+  background: var(--subtle);
+}
+.dt-detail {
+  padding: 16px 22px;
+  white-space: normal;
+}
+.dt-footer {
+  padding: 14px 22px;
+  color: var(--muted);
+}
+.dt-footer .row {
+  gap: 10px;
+}
+.dt-footer .icon-btn {
+  width: 32px;
+  height: 32px;
+}
+.dt-footer .icon-btn svg {
+  width: 16px;
+}
+.dt-footer select {
+  height: 32px;
+  padding: 0 6px;
+  margin-right: 6px;
+}
+.dt-empty {
+  align-items: center;
+  background: var(--subtle);
+  padding: 60px 10px;
+  border-top: 1px solid var(--line);
+}
+.dt-cards {
+  padding: 14px 20px 20px;
+  background: var(--subtle);
+  border-block: 1px solid var(--line);
+}
+.dt-cards label {
+  width: fit-content;
+  margin: 0 0 14px 2px;
+  cursor: pointer;
+}
+.dt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.dt-grid article {
+  padding: 12px 16px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dt-grid article[data-selected='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--selected);
+}
+.dt-grid article .dt-detail {
+  padding: 14px 0 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+@container (max-width:790px) {
+  .dt-scroll th,
+  .dt-scroll td {
+    padding-inline: 9px;
+  }
+  .dt-scroll th:first-child,
+  .dt-scroll td:first-child {
+    padding-left: 14px;
+  }
+  .dt-scroll td:last-child,
+  .dt-scroll th:last-child {
+    padding-right: 12px;
+  }
+  .dt-tools,
+  .dt-top,
+  .dt-footer,
+  .dt-bulk,
+  .dt-cards {
+    padding-inline: 14px;
+  }
+  .dt-tools .dt-search {
+    max-width: none;
+  }
+}
+@container (max-width:650px) {
+  .dt-top {
+    padding-block: 16px;
+  }
+  .dt-top > .row {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .dt-tools {
+    gap: 8px;
+  }
+  .dt-tools .dt-search {
+    flex-basis: 100%;
+    height: 40px;
+    font-size: 16px;
+  }
+  .dt-tools select,
+  .dt-tools .btn {
+    flex: 1;
+    min-width: 100px;
+  }
+  .dt-tools select {
+    padding-inline: 6px;
+  }
+  .dt-footer > .row {
+    margin-left: auto;
+  }
+  .dt-footer .icon-btn {
+    height: 36px;
+    width: 36px;
+  }
+  .dt-footer .row {
+    gap: 8px;
+  }
+  .dt-switch button {
+    padding: 7px 8px;
+  }
+  .dt-grid {
+    gap: 10px;
+  }
+  .dt-cards {
+    padding: 12px;
+  }
+  .dt-scroll th,
+  .dt-scroll td {
+    padding-inline: 10px;
+  }
+}
+@container (max-width:365px) {
+  .dt-top .btn.sm {
+    padding-inline: 8px;
+  }
+  .dt-top .btn svg,
+  .dt-switch svg {
+    display: none;
+  }
+  .dt-switch button {
+    padding-inline: 7px;
+  }
+  .dt-grid article {
+    padding-inline: 12px;
+  }
+  .dt-tools select {
+    font-size: 12px;
+  }
+}
+.data-table {
+  scroll-margin-top: 80px;
+}
+.dt-bulk {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: 0 -1px 0 var(--line);
+}
+.data-table :focus-visible {
+  scroll-margin-block: 86px 116px;
+}
+.dt-grid {
+  align-items: start;
+}
+@container (max-width:460px) {
+  .dt-bulk,
+  .dt-bulk .wrap {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .dt-bulk .wrap {
+    justify-content: space-between;
+  }
+  .dt-bulk .btn.sm {
+    font-size: 12px;
+    padding-inline: 9px;
+  }
+  .dt-bulk {
+    padding: 8px 12px;
+  }
+  .dt-top .btn.sm {
+    min-width: 116px;
+  }
+}
+@container (max-width:300px) {
+  .dt-top .btn.sm {
+    min-width: unset;
+  }
+  .dt-top .row {
+    gap: 4px;
+  }
+  .dt-switch button {
+    font-size: 12px;
+    padding: 7px 5px;
+  }
+  .dt-top .btn.sm {
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+}
+.dt-scroll .dt-action-cell {
+  width: 1%;
+  position: sticky;
+  right: 0;
+  background: var(--surface);
+  padding: 0 14px 0 4px;
+}
+.dt-scroll th.dt-action-cell {
+  background: var(--subtle);
+  z-index: 2;
+}
+.dt-scroll tr:hover .dt-action-cell {
+  background: var(--subtle);
+}
+.dt-scroll tr[data-selected='true'] .dt-action-cell {
+  background: var(--selected);
+}
+.dt-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.dt-more {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--body);
+}
+.dt-more:hover,
+.dt-more[aria-expanded='true'] {
+  background: var(--hover);
+  color: var(--ink);
+}
+.dt-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  width: min(204px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow-lg);
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 13px;
+  white-space: normal;
+}
+.dt-menu-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  padding: 6px 10px 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.dt-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 6px;
+}
+.dt-menu button:hover,
+.dt-menu button:focus-visible {
+  background: var(--hover);
+  outline-offset: -2px;
+}
+.dt-menu button.destructive {
+  color: var(--error);
+}
+.dt-menu button.destructive:hover,
+.dt-menu button.destructive:focus-visible {
+  background: var(--error-bg);
+}
+.dt-controls .modal {
+  text-align: left;
+  white-space: normal;
+}
+@container (max-width:680px) {
+  .dt-scroll .dt-action-cell {
+    border-left: 1px solid var(--line);
+    padding: 0 4px;
+  }
+  .dt-more,
+  .dt-reveal {
+    height: 38px;
+    min-width: 36px;
+  }
+  .dt-menu button {
+    min-height: 42px;
+  }
+}
+.dt-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.data-table>.calendar {border-top:1px solid var(--line)}
+.data-table .agenda-item .row {flex-wrap:wrap}
+@container (max-width:450px){
+ .dt-top>.row {width:100%;justify-content:space-between}
+ .dt-switch {flex:1 0 100%;order:-1}
+ .dt-switch button {justify-content:center;flex:1;padding-inline:3px}
+ .dt-top {display:grid;grid-template-columns:1fr auto}
+ .dt-top>.row {display:contents}
+ .dt-switch {grid-column:1/-1;grid-row:2}
+ .dt-top>.row>.btn {grid-row:1;grid-column:2}
+}

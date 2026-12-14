@@ -1,0 +1,105 @@
+.enter-fade {
+  animation: forma-fade var(--duration-base) var(--ease-standard) both;
+}
+.enter-rise {
+  animation: forma-rise var(--duration-enter) var(--ease-out) both;
+}
+.enter-scale {
+  animation: forma-scale var(--duration-base) var(--ease-out) both;
+}
+.enter-slide {
+  animation: forma-slide var(--duration-enter) var(--ease-out) both;
+}
+.enter-pop {
+  animation: forma-pop var(--duration-enter) var(--ease-spring) both;
+}
+.enter-stagger > * {
+  animation: forma-rise var(--duration-enter) var(--ease-out) both;
+}
+.enter-stagger > :nth-child(2) {
+  animation-delay: 60ms;
+}
+.enter-stagger > :nth-child(3) {
+  animation-delay: 120ms;
+}
+.enter-stagger > :nth-child(n + 4) {
+  animation-delay: 180ms;
+}
+
+/* Keep the new value legible throughout the cue. */
+.highlight-change {
+  animation: forma-highlight var(--motion-highlight) var(--ease-standard);
+}
+@keyframes forma-highlight {
+  0%,
+  32% {
+    background-color: var(--highlight-fill, var(--selected));
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.disclosure > button {
+  width: 100%;
+  min-height: 40px;
+  color: var(--body);
+  font-weight: 550;
+}
+.disclosure > button:hover {
+  color: var(--accent-ink);
+}
+.disclosure svg {
+  transition: transform var(--motion-disclosure) var(--ease-standard);
+}
+.disclosure [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.disclosure-body {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-disclosure) var(--ease-standard);
+}
+.disclosure-body[inert] {
+  grid-template-rows: 0fr;
+}
+.disclosure-body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.field input[aria-invalid='true'] + small,
+.save-error {
+  animation: forma-fade var(--motion-feedback) var(--ease-standard);
+}
+.save-error {
+  color: var(--error);
+}
+.save-button {
+  min-width: 132px;
+}
+.save-button[aria-disabled='true'] {
+  cursor: default;
+}
+.save-button[aria-busy='true'] {
+  cursor: progress;
+}
+.save-button[aria-disabled='true'][aria-busy='false'].primary {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: transparent;
+  box-shadow: none;
+}
+.save-button .spin {
+  animation-delay: var(--duration-base);
+  animation-fill-mode: backwards;
+}
+.save-button[aria-busy='false'] svg {
+  animation: forma-fade var(--motion-feedback) var(--ease-standard);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
