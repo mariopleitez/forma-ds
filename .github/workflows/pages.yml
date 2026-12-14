@@ -25,7 +25,7 @@ jobs:
       - run: npm run build
       # La copia portátil incluye los recursos y funciona en la subruta del repositorio.
       - run: mkdir site && cp dist/Forma.html site/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -40,4 +40,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
